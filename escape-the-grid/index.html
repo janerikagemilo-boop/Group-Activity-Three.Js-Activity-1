@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Escape the Grid - Mission Control</title>
+    <link rel="stylesheet" href="src/css/styles.css" />
+  </head>
+  <body>
+    <div id="gameContainer">
+      <!-- Game UI Elements -->
+      <div id="ui">
+        <div class="ui-panel">
+          <h2>ESCAPE THE GRID</h2>
+          <div class="stats">
+            <div>Time: <span id="timer">120</span>s</div>
+            <div>Score: <span id="score">0</span></div>
+            <div>Energy Cells: <span id="collectibles">0/3</span></div>
+          </div>
+          <div id="missionObjectives" class="objectives-panel">
+            <div class="objective in-progress">
+              ⏳ Collect Energy Cells: 0/3
+            </div>
+            <div class="objective">⏳ Reach the Exit Portal</div>
+            <div class="objective in-progress">⏰ Time Remaining: 120s</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Debug Information -->
+      <div id="debugInfo">
+        <div>FPS: <span id="fps">0</span></div>
+        <div>Position: <span id="position">0,0,0</span></div>
+        <div>Camera: <span id="cameraMode">Third Person</span></div>
+        <div>Status: <span id="gameStatus">Playing</span></div>
+      </div>
+
+      <!-- Controls Help -->
+      <div id="controlsHelp">
+        <h3>Controls:</h3>
+        <p>WASD - Move</p>
+        <p>SPACE - Jump</p>
+        <p>C - Switch Camera</p>
+        <p>F - Toggle Fullscreen</p>
+        <p>R - Restart Mission</p>
+      </div>
+
+      <!-- Fullscreen Button -->
+      <button id="fullscreenBtn">⛶ Fullscreen</button>
+
+      <!-- Loading Screen -->
+      <div id="loadingScreen">
+        <div class="loading-content">
+          <h1>ESCAPE THE GRID</h1>
+          <div class="loading-spinner"></div>
+          <p>Initializing mission parameters...</p>
+          <div id="loadingStatus">Starting up...</div>
+        </div>
+      </div>
+
+      <!-- Mission Brief Screen -->
+      <div id="missionBrief" class="hidden">
+        <div class="brief-content">
+          <h1>MISSION BRIEFING</h1>
+          <div class="brief-section">
+            <h2>🎯 OBJECTIVE</h2>
+            <p>
+              Navigate the maze and collect
+              <span class="highlight">3 energy cells</span> before time runs
+              out.
+            </p>
+            <p>
+              Find the <span class="highlight-green">green exit portal</span> to
+              complete your mission.
+            </p>
+          </div>
+
+          <div class="brief-section">
+            <h2>⏰ MISSION PARAMETERS</h2>
+            <p>Time Limit: <span id="missionTime">2:00</span></p>
+            <p>Energy Cells Required: <span id="missionObjective">3</span></p>
+          </div>
+
+          <div class="brief-section">
+            <h2>⚠️ HAZARDS</h2>
+            <p>Avoid rotating blades and moving pistons</p>
+            <p>Collisions will reduce your score</p>
+          </div>
+
+          <div class="brief-section">
+            <h2>🏆 SCORING</h2>
+            <ul>
+              <li>Energy Cell: +100 points</li>
+              <li>Time Bonus: +10 points per second remaining</li>
+              <li>Mission Completion: +500 points</li>
+              <li>Obstacle Collision: -5 points</li>
+            </ul>
+          </div>
+
+          <button id="startMissionBtn" class="mission-btn">
+            LAUNCH MISSION
+          </button>
+        </div>
+      </div>
+
+      <!-- Mission Result Screen -->
+      <div id="missionResult" class="hidden">
+        <div class="result-content">
+          <h1 id="resultTitle">MISSION COMPLETE</h1>
+          <div class="result-stats">
+            <div id="resultMessage" class="result-message"></div>
+            <div id="resultScore" class="final-score">Final Score: 0</div>
+          </div>
+          <div class="result-buttons">
+            <button id="restartMissionBtn" class="mission-btn">
+              PLAY AGAIN
+            </button>
+            <button id="mainMenuBtn" class="mission-btn secondary">
+              MAIN MENU
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Load Three.js and dat.GUI from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dat-gui/0.7.7/dat.gui.min.js"></script>
+
+    <!-- Load game scripts in correct order -->
+    <script src="src/js/MazeGenerator.js"></script>
+    <script src="src/js/Player.js"></script>
+    <script src="src/js/CameraController.js"></script>
+    <script src="src/js/DebugUI.js"></script>
+    <script src="src/js/GameEngine.js"></script>
+    <script src="src/js/main.js"></script>
+
+    <script>
+      // Global error handler
+      window.addEventListener("error", function (event) {
+        console.error("Global error:", event.error);
+        document.getElementById("loadingStatus").textContent =
+          "Error: " + event.error.message;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,413 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Arial", sans-serif;
+  background: #000;
+  color: white;
+  overflow: hidden;
+}
+
+#gameContainer {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* UI Panel */
+#ui {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 100;
+}
+
+.ui-panel {
+  background: rgba(0, 0, 0, 0.8);
+  padding: 15px;
+  border-radius: 10px;
+  border: 2px solid #3498db;
+  min-width: 300px;
+}
+
+.ui-panel h2 {
+  color: #3498db;
+  margin-bottom: 10px;
+  text-align: center;
+  font-size: 1.2em;
+}
+
+.stats div {
+  margin: 5px 0;
+  font-size: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.stats span {
+  color: #3498db;
+  font-weight: bold;
+}
+
+/* Objectives Panel */
+.objectives-panel {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #444;
+}
+
+.objective {
+  margin: 8px 0;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.objective.completed {
+  background: rgba(46, 204, 113, 0.3);
+  border-left: 3px solid #2ecc71;
+}
+
+.objective.in-progress {
+  background: rgba(52, 152, 219, 0.3);
+  border-left: 3px solid #3498db;
+}
+
+.objective.failed {
+  background: rgba(231, 76, 60, 0.3);
+  border-left: 3px solid #e74c3c;
+}
+
+/* Debug Info */
+#debugInfo {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 10px 15px;
+  border-radius: 5px;
+  font-family: "Courier New", monospace;
+  color: #0f0;
+  z-index: 100;
+  font-size: 12px;
+}
+
+#debugInfo div {
+  margin: 3px 0;
+}
+
+/* Controls Help */
+#controlsHelp {
+  position: absolute;
+  bottom: 80px;
+  left: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #666;
+  max-width: 200px;
+}
+
+#controlsHelp h3 {
+  color: #e74c3c;
+  margin-bottom: 8px;
+  font-size: 1.1em;
+}
+
+#controlsHelp p {
+  margin: 3px 0;
+  font-size: 12px;
+  color: #ccc;
+}
+
+/* Fullscreen Button */
+#fullscreenBtn {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 20px;
+  background: rgba(52, 152, 219, 0.8);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  z-index: 100;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+#fullscreenBtn:hover {
+  background: rgba(52, 152, 219, 1);
+}
+
+/* Loading Screen */
+#loadingScreen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 300;
+}
+
+.loading-content {
+  text-align: center;
+  color: white;
+}
+
+.loading-content h1 {
+  font-size: 3em;
+  margin-bottom: 30px;
+  color: #3498db;
+  text-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+}
+
+.loading-spinner {
+  border: 4px solid #333;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+#loadingStatus {
+  margin-top: 20px;
+  font-family: monospace;
+  color: #3498db;
+  font-size: 14px;
+}
+
+/* Mission Brief Screen */
+#missionBrief {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 20, 40, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 400;
+}
+
+.brief-content {
+  background: rgba(0, 30, 60, 0.9);
+  padding: 40px;
+  border-radius: 15px;
+  border: 3px solid #3498db;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.brief-content h1 {
+  color: #3498db;
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2.5em;
+  text-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+}
+
+.brief-section {
+  margin-bottom: 25px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border-left: 4px solid #3498db;
+}
+
+.brief-section h2 {
+  color: #e74c3c;
+  margin-bottom: 10px;
+  font-size: 1.3em;
+}
+
+.brief-section p {
+  margin: 8px 0;
+  line-height: 1.5;
+  color: #ccc;
+}
+
+.brief-section ul {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+
+.brief-section li {
+  margin: 5px 0;
+  color: #ccc;
+}
+
+.highlight {
+  color: #f39c12;
+  font-weight: bold;
+}
+
+.highlight-green {
+  color: #2ecc71;
+  font-weight: bold;
+}
+
+/* Mission Result Screen */
+#missionResult {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 500;
+}
+
+.result-content {
+  background: rgba(0, 30, 60, 0.95);
+  padding: 40px;
+  border-radius: 15px;
+  border: 3px solid;
+  max-width: 500px;
+  text-align: center;
+}
+
+.result-content h1 {
+  font-size: 2.5em;
+  margin-bottom: 30px;
+  text-shadow: 0 0 10px currentColor;
+}
+
+.result-stats {
+  margin: 30px 0;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.result-message {
+  font-size: 1.1em;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  white-space: pre-line;
+}
+
+.final-score {
+  font-size: 1.5em;
+  color: #f39c12;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+/* Mission Buttons */
+.mission-btn {
+  display: block;
+  width: 100%;
+  max-width: 250px;
+  padding: 15px 30px;
+  margin: 10px auto;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.mission-btn:hover {
+  background: #2980b9;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.mission-btn.secondary {
+  background: #7f8c8d;
+}
+
+.mission-btn.secondary:hover {
+  background: #95a5a6;
+}
+
+.result-buttons {
+  margin-top: 30px;
+}
+
+/* Hidden class */
+.hidden {
+  display: none !important;
+}
+
+/* Canvas styling */
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Scrollbar for mission brief */
+.brief-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.brief-content::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.brief-content::-webkit-scrollbar-thumb {
+  background: #3498db;
+  border-radius: 4px;
+}
+
+.brief-content::-webkit-scrollbar-thumb:hover {
+  background: #2980b9;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .ui-panel {
+    min-width: 250px;
+    padding: 10px;
+  }
+
+  .brief-content,
+  .result-content {
+    margin: 20px;
+    padding: 20px;
+  }
+
+  #controlsHelp {
+    bottom: 20px;
+    left: 20px;
+    max-width: 150px;
+  }
+
+  .brief-content h1,
+  .result-content h1 {
+    font-size: 2em;
+  }
+}
